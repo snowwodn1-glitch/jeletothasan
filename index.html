@@ -1121,17 +1121,25 @@
         
         /* ===== RESPONSIVE ===== */
         @media (max-width: 768px) {
-            .content { padding: 0 16px 40px; }
-            .cart-glass { padding: 24px; }
-            .order-form { padding: 24px; }
-            .form-row { grid-template-columns: 1fr; }
-            .cart-bottom { flex-direction: column; align-items: stretch; text-align: center; }
-            .btn-checkout { width: 100%; }
-            .menu-grid { grid-template-columns: 1fr; }
-            .hero h1 { font-size: clamp(2rem, 12vw, 3.5rem); }
-            .cart-item { flex-wrap: wrap; gap: 12px; }
-            .cart-item-total { margin-left: 0; text-align: left; }
-            .cursor-ring, .cursor-dot { display: none; }
+        .content { padding: 0 16px 40px; }
+        .cart-glass { padding: 24px; }
+        .order-form { padding: 24px; }
+        .form-row { grid-template-columns: 1fr; }
+        .cart-bottom { flex-direction: column; align-items: stretch; text-align: center; }
+        .btn-checkout { width: 100%; }
+        .menu-grid { grid-template-columns: 1fr; }
+        .hero h1 { font-size: clamp(2rem, 12vw, 3.5rem); }
+        .cart-item { flex-wrap: wrap; gap: 12px; }
+        .cart-item-total { margin-left: 0; text-align: left; }
+        .cursor-ring, .cursor-dot { display: none; }
+        .grain-overlay { display: none; }
+        .shimmer-active { animation: none !important; }
+        .reveal { opacity: 1 !important; transform: none !important; }
+        .menu-card, .section-title { opacity: 1 !important; transform: none !important; }
+        .wave-divider { display: none; }
+        .menu-card { transition: none !important; }
+        .btn-primary, .btn-secondary { transition: none !important; }
+        .hero-badge .dot { animation: none; }
         }
         
         @media (max-width: 480px) {
@@ -1341,16 +1349,18 @@
         //  P5.JS — FIRE BACKGROUND
         // ============================================================
         let heatParticles = [];
-                let fireBursts = [];
-                let floatingEmbers = [];
-                let chiliTrail = [];
-                let screenShake = 0;
+        let fireBursts = [];
+        let floatingEmbers = [];
+        let chiliTrail = [];
+        let screenShake = 0;
+        const isMobile = window.innerWidth < 768 || /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent);
 
         function setup() {
-            let canvas = createCanvas(windowWidth, windowHeight);
-            canvas.parent('p5-canvas');
-            // init embers
-            for (let i = 0; i < 15; i++) {
+                    let canvas = createCanvas(windowWidth, windowHeight);
+                    canvas.parent('p5-canvas');
+                    // init embers — fewer on mobile for performance
+                    let emberCount = isMobile ? 4 : 15;
+                    for (let i = 0; i < emberCount; i++) {
                 floatingEmbers.push(new Ember());
             }
         }
@@ -1365,10 +1375,10 @@
                 screenShake *= 0.88;
             }
 
-            // ambient heat
-            if (frameCount % 4 === 0) {
-                heatParticles.push(new HeatParticle(random(width), height + 10, 'ambient'));
-            }
+            // ambient heat — slower on mobile
+                        if (frameCount % (isMobile ? 10 : 4) === 0) {
+                            heatParticles.push(new HeatParticle(random(width), height + 10, 'ambient'));
+                        }
 
             // heat particles
             for (let i = heatParticles.length - 1; i >= 0; i--) {
@@ -1391,7 +1401,7 @@
             }
 
             // chili trail particles near mouse
-                        if (mouseX > 0 && mouseY > 0 && frameCount % 4 === 0) {
+                        if (!isMobile && mouseX > 0 && mouseY > 0 && frameCount % 4 === 0) {
                             chiliTrail.push(new ChiliParticle(
                                 mouseX + random(-15, 15),
                                 mouseY + random(-15, 15)
@@ -1408,10 +1418,11 @@
 
         function mousePressed() {
             // burst fire on click
-            for (let i = 0; i < 40; i++) {
+                        let burstCount = isMobile ? 8 : 40;
+                        for (let i = 0; i < burstCount; i++) {
                 fireBursts.push(new HeatParticle(mouseX, mouseY, 'burst'));
             }
-            screenShake = 6;
+            if (!isMobile) screenShake = 6;
         }
 
         function windowResized() { resizeCanvas(windowWidth, windowHeight); }
@@ -1654,9 +1665,9 @@
             // Observe new items
             setTimeout(() => {
                 document.querySelectorAll('.menu-card').forEach(el => {
-                    revealObserver.observe(el);
-                    initTilt(el);
-                    initShimmer(el);
+                                    revealObserver.observe(el);
+                                    if (!isMobile) initTilt(el);
+                                    initShimmer(el);
                     initRipple(el.querySelector('.add-btn'));
                 });
             }, 50);
