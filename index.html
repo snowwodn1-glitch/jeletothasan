@@ -3,12 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SEBLAK HASAN JELETOT — Pedasnya Bikin Nagih!</title>
+    <title>SEBLAK JELETOT HASAN — Pedasnya Bikin Nagih!</title>
     
     <!-- Google Fonts Premium -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400&family=Inter:wght@300;400;500;600;700;800;900&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome 6 Pro-style (free) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     
     <!-- p5.js -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
@@ -239,6 +242,148 @@
         .delay-8 { transition-delay: 0.8s; }
         .delay-9 { transition-delay: 0.9s; }
         .delay-10 { transition-delay: 1.0s; }
+        
+        /* ===== GRAIN TEXTURE ===== */
+        .grain-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 99996;
+            pointer-events: none;
+            opacity: 0.035;
+            mix-blend-mode: overlay;
+        }
+        .grain-overlay::after {
+            content: '';
+            position: absolute;
+            inset: -50%;
+            width: 200%;
+            height: 200%;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+            animation: grainMove 0.3s steps(6) infinite;
+        }
+        @keyframes grainMove {
+            0% { transform: translate(0, 0); }
+            10% { transform: translate(-5%, -5%); }
+            20% { transform: translate(-10%, 5%); }
+            30% { transform: translate(5%, -10%); }
+            40% { transform: translate(-5%, 15%); }
+            50% { transform: translate(-10%, 5%); }
+            60% { transform: translate(15%, 0); }
+            70% { transform: translate(0, 10%); }
+            80% { transform: translate(-15%, 0); }
+            90% { transform: translate(10%, 5%); }
+            100% { transform: translate(5%, 0); }
+        }
+        
+        /* ===== RIPPLE EFFECT ===== */
+        .ripple-container {
+            position: relative;
+            overflow: hidden;
+        }
+        .ripple {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(0);
+            animation: rippleAnim 0.6s ease-out forwards;
+            pointer-events: none;
+        }
+        @keyframes rippleAnim {
+            to { transform: scale(4); opacity: 0; }
+        }
+        
+        /* ===== WAVE DIVIDER ===== */
+        .wave-divider {
+            position: relative;
+            width: 100%;
+            height: 80px;
+            margin: -10px 0;
+            overflow: hidden;
+            z-index: 5;
+        }
+        .wave-divider svg {
+            position: absolute;
+            bottom: 0;
+            width: 200%;
+            height: 100%;
+        }
+        .wave-divider .wave1 {
+            fill: rgba(212, 168, 83, 0.04);
+            animation: waveMove 6s linear infinite;
+        }
+        .wave-divider .wave2 {
+            fill: rgba(255, 51, 0, 0.03);
+            animation: waveMove 8s linear infinite reverse;
+        }
+        .wave-divider .wave3 {
+            fill: rgba(255, 102, 0, 0.02);
+            animation: waveMove 10s linear infinite;
+            animation-delay: -3s;
+        }
+        @keyframes waveMove {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        
+        /* ===== TYPING EFFECT ===== */
+        .typing-wrapper {
+            display: inline;
+        }
+        .typing-cursor {
+            display: inline-block;
+            width: 2px;
+            height: 1.2em;
+            background: var(--fire-bright);
+            margin-left: 2px;
+            vertical-align: text-bottom;
+            animation: blink 0.8s step-end infinite;
+        }
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+        
+        /* ===== COUNT-UP ===== */
+        .count-up {
+            display: inline-block;
+        }
+        
+        /* ===== SHIMMER CARD BORDER ===== */
+        .menu-card.shimmer-active {
+            position: relative;
+            isolation: isolate;
+        }
+        .menu-card.shimmer-active::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 20px;
+            background: linear-gradient(
+                105deg,
+                transparent 40%,
+                rgba(255, 255, 255, 0.05) 45%,
+                rgba(255, 255, 255, 0.1) 50%,
+                rgba(255, 255, 255, 0.05) 55%,
+                transparent 60%
+            );
+            background-size: 300% 100%;
+            animation: shimmerSweep 4s ease-in-out infinite;
+            pointer-events: none;
+            z-index: 0;
+        }
+        @keyframes shimmerSweep {
+            0% { background-position: 100% 0; }
+            40% { background-position: -100% 0; }
+            100% { background-position: -100% 0; }
+        }
+        .menu-card.shimmer-active .card-top,
+        .menu-card.shimmer-active h3,
+        .menu-card.shimmer-active .desc,
+        .menu-card.shimmer-active .card-footer,
+        .menu-card.shimmer-active .add-btn {
+            position: relative;
+            z-index: 1;
+        }
         
         /* ===== CONTENT WRAPPER ===== */
         .content {
@@ -516,6 +661,63 @@
             filter: drop-shadow(0 0 20px rgba(255, 51, 0, 0.3));
             transition: transform 0.3s;
         }
+        .menu-card .card-icon .icon-bg {
+            width: 64px;
+            height: 64px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            position: relative;
+            overflow: hidden;
+        }
+        .menu-card .card-icon .icon-bg::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 16px;
+            opacity: 0.85;
+        }
+        .menu-card .card-icon .icon-bg.orange-grad::before {
+            background: linear-gradient(135deg, #ff3300, #ff6600);
+        }
+        .menu-card .card-icon .icon-bg.red-grad::before {
+            background: linear-gradient(135deg, #cc0000, #ff3300);
+        }
+        .menu-card .card-icon .icon-bg.gold-grad::before {
+            background: linear-gradient(135deg, #a67c00, #d4a853);
+        }
+        .menu-card .card-icon .icon-bg.purple-grad::before {
+            background: linear-gradient(135deg, #6b0f1a, #cc2200);
+        }
+        .menu-card .card-icon .icon-bg i {
+            position: relative;
+            z-index: 1;
+            color: #fff;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+        }
+        /* Generic icon-bg support for cart & summary */
+        .icon-bg {
+            position: relative;
+            overflow: hidden;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .icon-bg::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            opacity: 0.85;
+        }
+        .icon-bg.orange-grad::before { background: linear-gradient(135deg, #ff3300, #ff6600); }
+        .icon-bg.red-grad::before { background: linear-gradient(135deg, #cc0000, #ff3300); }
+        .icon-bg.gold-grad::before { background: linear-gradient(135deg, #a67c00, #d4a853); }
+        .icon-bg.purple-grad::before { background: linear-gradient(135deg, #6b0f1a, #cc2200); }
+        .icon-bg i { position: relative; z-index: 1; color: #fff; transition: transform 0.3s; }
+        .icon-bg:hover i { transform: scale(1.15) rotate(-5deg); }
         .menu-card:hover .card-icon {
             transform: scale(1.15) rotate(-5deg);
         }
@@ -637,6 +839,7 @@
             font-size: 4rem;
             margin-bottom: 16px;
             opacity: 0.5;
+            color: var(--gold-dark);
         }
         .cart-empty p {
             font-size: 1rem;
@@ -940,11 +1143,12 @@
     </style>
 </head>
 <body>
-
+    <div class="grain-overlay"></div>
+    
     <!-- SPLASH SCREEN -->
     <div id="splash">
         <div class="splash-fire">🌶️</div>
-        <h1>Seblak Hasan</h1>
+        <h1>Seblak Jeletot Hasan</h1>
         <div class="sub">Jeletot Edition</div>
         <div class="splash-loader"><div class="splash-loader-bar"></div></div>
     </div>
@@ -966,21 +1170,25 @@
         <section class="hero" id="home">
             <div class="hero-badge reveal visible" style="transition-delay:0.2s">
                 <span class="dot"></span>
-                OPEN NOW • TERBUKA
+                OPEN NOW • BUKA
             </div>
             <h1 class="reveal visible" style="transition-delay:0.4s">
-                Seblak <span class="amp">&amp;</span><br>Hasan Jeletot
+                Seblak <span class="amp"></span><br>Jeletot Hasan
             </h1>
             <p class="tagline reveal visible" style="transition-delay:0.6s">
                 Perpaduan sempurna antara cita rasa tradisional<br>
                 dan sensasi pedas yang menggelegar
             </p>
+            <p class="hours reveal visible" style="transition-delay:0.65s; font-size:0.9rem; color:var(--gold); margin-top:0.5rem">
+                <i class="fa-regular fa-clock" style="margin-right:6px"></i>
+                Buka setiap hari: 09:00 - 22:00 WIB
+            </p>
             <div class="hero-cta reveal visible" style="transition-delay:0.8s">
                 <button class="btn-primary" onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">
-                    <span>🍜 Lihat Menu</span>
+                    <span><i class="fa-solid fa-utensils"></i> Lihat Menu</span>
                 </button>
                 <button class="btn-secondary" onclick="document.getElementById('order').scrollIntoView({behavior:'smooth'})">
-                    📱 Pesan Sekarang
+                    <i class="fa-solid fa-cart-plus"></i> Pesan Sekarang
                 </button>
             </div>
             <div class="hero-scroll">
@@ -992,10 +1200,19 @@
         <!-- DIVIDER -->
         <div class="divider"><span class="divider-icon">🌶️</span></div>
 
+        <!-- WAVE DIVIDER -->
+        <div class="wave-divider">
+            <svg viewBox="0 0 1440 80" preserveAspectRatio="none">
+                <path class="wave1" d="M0,40 C320,0 480,80 720,40 C960,0 1120,80 1440,40 L1440,80 L0,80 Z"/>
+                <path class="wave2" d="M0,50 C360,10 540,70 720,50 C900,30 1080,90 1440,50 L1440,80 L0,80 Z"/>
+                <path class="wave3" d="M0,60 C240,30 400,90 720,60 C1040,30 1200,90 1440,60 L1440,80 L0,80 Z"/>
+            </svg>
+        </div>
+
         <!-- ===== MENU ===== -->
         <section class="menu-section" id="menu">
             <div class="section-header">
-                <p class="pre-title">Our Signature</p>
+                <p class="pre-title"><i class="fa-solid fa-pepper" style="margin-right:6px;color:var(--fire)"></i> Our Signature</p>
                 <h2>Pilih <span class="highlight">Sensasi Pedas</span> Mu</h2>
                 <p>Setiap porsi dibuat dengan cinta dan cabai pilihan</p>
             </div>
@@ -1005,15 +1222,24 @@
         <!-- DIVIDER -->
         <div class="divider"><span class="divider-icon">🔥</span></div>
 
+        <!-- WAVE DIVIDER -->
+        <div class="wave-divider">
+            <svg viewBox="0 0 1440 80" preserveAspectRatio="none">
+                <path class="wave1" d="M0,40 C320,0 480,80 720,40 C960,0 1120,80 1440,40 L1440,80 L0,80 Z"/>
+                <path class="wave2" d="M0,50 C360,10 540,70 720,50 C900,30 1080,90 1440,50 L1440,80 L0,80 Z"/>
+                <path class="wave3" d="M0,60 C240,30 400,90 720,60 C1040,30 1200,90 1440,60 L1440,80 L0,80 Z"/>
+            </svg>
+        </div>
+
         <!-- ===== CART ===== -->
         <section class="cart-section" id="cart">
             <div class="cart-glass">
                 <div class="cart-header">
-                    <h2>🛒 Keranjang <span class="cart-count" id="cartCount">(0)</span></h2>
+                    <h2><i class="fa-solid fa-cart-shopping" style="color:var(--gold);font-size:1.4rem;"></i> Keranjang <span class="cart-count" id="cartCount">(0)</span></h2>
                 </div>
                 <div class="cart-items" id="cartItems">
                     <div class="cart-empty">
-                        <div class="empty-icon">🍲</div>
+                        <div class="empty-icon"><i class="fa-solid fa-basket-shopping"></i></div>
                         <p>Keranjang masih kosong</p>
                         <p class="sub">Yuk pilih menu di atas!</p>
                     </div>
@@ -1024,7 +1250,7 @@
                         <div class="cart-total-amount" id="cartTotal">Rp 0</div>
                     </div>
                     <button class="btn-checkout" onclick="showOrderForm()">
-                        🚀 Lanjut ke Pembayaran
+                        <i class="fa-solid fa-arrow-right"></i> Lanjut ke Pembayaran
                     </button>
                 </div>
             </div>
@@ -1034,7 +1260,7 @@
         <section class="order-form-wrap" id="order">
             <div class="order-form" id="orderForm" style="display:none">
                 <div class="section-header">
-                    <p class="pre-title">Checkout</p>
+                    <p class="pre-title"><i class="fa-solid fa-credit-card" style="margin-right:6px;color:var(--gold)"></i> Checkout</p>
                     <h2>Lengkapi <span class="highlight">Pesanan</span></h2>
                     <p>Kami akan konfirmasi via WhatsApp</p>
                 </div>
@@ -1068,7 +1294,7 @@
                 </div>
 
                 <div class="order-summary-box" id="summaryBox">
-                    <h3>📋 Ringkasan Pesanan</h3>
+                    <h3><i class="fa-solid fa-receipt" style="color:var(--gold)"></i> Ringkasan Pesanan</h3>
                     <div id="summaryItems"></div>
                     <div class="summary-grand">
                         <span class="sg-label">Total</span>
@@ -1078,10 +1304,10 @@
 
                 <div class="form-actions">
                     <button class="btn-primary" onclick="submitOrder()" style="flex:1">
-                        <span>✅ Konfirmasi Pesanan</span>
+                        <span><i class="fa-solid fa-check-circle"></i> Konfirmasi Pesanan</span>
                     </button>
                     <button class="btn-secondary" onclick="hideOrderForm()">
-                        ✏️ Edit Pesanan
+                        <i class="fa-solid fa-pen"></i> Edit Pesanan
                     </button>
                 </div>
             </div>
@@ -1089,12 +1315,15 @@
 
         <!-- ===== FOOTER ===== -->
         <footer class="footer">
-            <div class="brand">🌶️ <span>Seblak Hasan Jeletot</span> — Pedasnya Bikin Nagih</div>
+            <div class="brand">🌶️ <span>Seblak Jeletot Hasan</span> — Pedasnya Bikin Nagih</div>
+            <div class="hours" style="color:var(--text-muted); font-size:0.85rem; margin-bottom:16px">
+                <i class="fa-regular fa-clock"></i> Buka: 09:00 - 22:00 WIB • Setiap Hari
+            </div>
             <div class="socials">
-                <a href="#">Instagram</a>
-                <a href="#">WhatsApp</a>
-                <a href="#">GoFood</a>
-                <a href="#">GrabFood</a>
+                <a href="#"><i class="fa-brands fa-instagram"></i> Instagram</a>
+                <a href="#"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+                <a href="#"><i class="fa-brands fa-google-play"></i> GoFood</a>
+                <a href="#"><i class="fa-brands fa-gripfire"></i> GrabFood</a>
             </div>
             <div class="copy">&copy; 2026 Seblak Hasan Jeletot. All rights reserved.</div>
         </footer>
@@ -1112,9 +1341,10 @@
         //  P5.JS — FIRE BACKGROUND
         // ============================================================
         let heatParticles = [];
-        let fireBursts = [];
-        let floatingEmbers = [];
-        let screenShake = 0;
+                let fireBursts = [];
+                let floatingEmbers = [];
+                let chiliTrail = [];
+                let screenShake = 0;
 
         function setup() {
             let canvas = createCanvas(windowWidth, windowHeight);
@@ -1160,17 +1390,21 @@
                 e.display();
             }
 
-            // ambient floating sparks near mouse
-            if (mouseX > 0 && mouseY > 0 && frameCount % 6 === 0) {
-                heatParticles.push(new HeatParticle(
-                    mouseX + random(-20, 20),
-                    mouseY + random(-20, 20),
-                    'spark'
-                ));
-            }
+            // chili trail particles near mouse
+                        if (mouseX > 0 && mouseY > 0 && frameCount % 4 === 0) {
+                            chiliTrail.push(new ChiliParticle(
+                                mouseX + random(-15, 15),
+                                mouseY + random(-15, 15)
+                            ));
+                        }
+                        for (let i = chiliTrail.length - 1; i >= 0; i--) {
+                            chiliTrail[i].update();
+                            chiliTrail[i].display();
+                            if (chiliTrail[i].dead()) chiliTrail.splice(i, 1);
+                        }
 
-            pop();
-        }
+                        pop();
+                    }
 
         function mousePressed() {
             // burst fire on click
@@ -1254,14 +1488,73 @@
             }
         }
 
+
         // ============================================================
-        //  SPLASH SCREEN
+        //  CHILI PARTICLE — Pointer Trail
         // ============================================================
-        window.addEventListener('load', () => {
-            setTimeout(() => {
-                document.getElementById('splash').classList.add('hidden');
-            }, 2000);
-        });
+        class ChiliParticle {
+            constructor(x, y) {
+                this.pos = createVector(x, y);
+                this.vel = createVector(random(-0.5, 0.5), random(-2, -0.5));
+                this.size = random(12, 22);
+                this.life = 255;
+                this.decay = random(2, 4);
+                this.rotation = random(TWO_PI);
+                this.rotSpeed = random(-0.08, 0.08);
+                this.hue = random([0, 15, 30]);
+            }
+            update() {
+                this.pos.add(this.vel);
+                this.vel.mult(0.96);
+                this.vel.y -= 0.03;
+                this.life -= this.decay;
+                this.size *= 0.97;
+                this.rotation += this.rotSpeed;
+            }
+            display() {
+                push();
+                translate(this.pos.x, this.pos.y);
+                rotate(this.rotation);
+                scale(this.size / 60);
+
+                noStroke();
+                let r = 200 + this.hue;
+                let g = 30 + this.hue * 0.5;
+                let alpha = this.life * 0.9;
+
+                drawingContext.shadowBlur = 15;
+                drawingContext.shadowColor = `rgba(255, 50, 0, ${this.life/255 * 0.5})`;
+
+                // Chili body shape
+                fill(r, g, 0, alpha);
+                beginShape();
+                vertex(0, -30);
+                bezierVertex(-15, -20, -14, 10, 0, 30);
+                bezierVertex(14, 10, 15, -20, 0, -30);
+                endShape(CLOSE);
+
+                // Stem
+                fill(50, 130, 40, alpha);
+                rect(-2, -36, 4, 8, 2);
+
+                // Highlight
+                fill(255, 255, 200, alpha * 0.3);
+                ellipse(-5, -5, 5, 10);
+
+                drawingContext.shadowBlur = 0;
+                pop();
+            }
+            dead() { return this.life <= 0 || this.size < 3; }
+                            }
+
+                    // ============================================================
+                    //  SPLASH SCREEN
+                    // ============================================================
+                    window.addEventListener('load', () => {
+                        setTimeout(() => {
+                            document.getElementById('splash').classList.add('hidden');
+                        }, 2000);
+                    });
 
         // ============================================================
         //  CUSTOM CURSOR
@@ -1315,21 +1608,21 @@
         //  MENU DATA
         // ============================================================
         const menu = [
-            { id: 1, icon: '🍜', name: 'Seblak Biasa', desc: 'Kerupuk basah dengan kuah kencur pedas khas Bandung', price: 15000, spicy: 2, badge: '' },
-            { id: 2, icon: '🍲', name: 'Seblak Spesial', desc: 'Tambah telur, sosis, makaroni & bakso', price: 22000, spicy: 3, badge: 'popular' },
-            { id: 3, icon: '🔥', name: 'Seblak Jeletot', desc: 'SUPER PEDAS! Cabai rawit domba + samyang level max!', price: 25000, spicy: 5, badge: 'hot' },
-            { id: 4, icon: '🐔', name: 'Seblak Ceker', desc: 'Ceker ayam empuk dengan kuah seblak mantap', price: 20000, spicy: 3, badge: '' },
-            { id: 5, icon: '🥚', name: 'Seblak Telur', desc: 'Dengan telur rebus yang creamy', price: 18000, spicy: 2, badge: '' },
-            { id: 6, icon: '🦐', name: 'Seblak Seafood', desc: 'Udang, cumi & kerang segar dalam seblak', price: 28000, spicy: 3, badge: '' },
-            { id: 7, icon: '🥘', name: 'Seblak Mix', desc: 'Campur semua: ceker, telur, sosis, bakso', price: 26000, spicy: 4, badge: 'popular' },
-            { id: 8, icon: '🌶️', name: 'Seblak Sambal Terasi', desc: 'Kuah seblak dengan sambal terasi pilihan', price: 23000, spicy: 4, badge: '' },
+            { id: 1, icon: 'fa-solid fa-bowl-food', iconBg: 'orange-grad', name: 'Seblak Biasa', desc: 'Kerupuk basah dengan kuah kencur pedas khas Bandung', price: 15000, spicy: 2, badge: '' },
+            { id: 2, icon: 'fa-solid fa-star', iconBg: 'gold-grad', name: 'Seblak Spesial', desc: 'Tambah telur, sosis, makaroni & bakso', price: 22000, spicy: 3, badge: 'popular' },
+            { id: 3, icon: 'fa-solid fa-fire', iconBg: 'red-grad', name: 'Seblak Jeletot', desc: 'SUPER PEDAS! Cabai rawit domba + samyang level max!', price: 25000, spicy: 5, badge: 'hot' },
+            { id: 4, icon: 'fa-solid fa-drumstick-bite', iconBg: 'orange-grad', name: 'Seblak Ceker', desc: 'Ceker ayam empuk dengan kuah seblak mantap', price: 20000, spicy: 3, badge: '' },
+            { id: 5, icon: 'fa-solid fa-egg', iconBg: 'gold-grad', name: 'Seblak Telur', desc: 'Dengan telur rebus yang creamy', price: 18000, spicy: 2, badge: '' },
+            { id: 6, icon: 'fa-solid fa-shrimp', iconBg: 'purple-grad', name: 'Seblak Seafood', desc: 'Udang, cumi & kerang segar dalam seblak', price: 28000, spicy: 3, badge: '' },
+            { id: 7, icon: 'fa-solid fa-utensils', iconBg: 'orange-grad', name: 'Seblak Mix', desc: 'Campur semua: ceker, telur, sosis, bakso', price: 26000, spicy: 4, badge: 'popular' },
+            { id: 8, icon: 'fa-solid fa-pepper-hot', iconBg: 'red-grad', name: 'Seblak Sambal Terasi', desc: 'Kuah seblak dengan sambal terasi pilihan', price: 23000, spicy: 4, badge: '' },
         ];
 
         let cart = [];
 
         // ============================================================
         //  RENDER MENU
-        // ============================================================
+        // Render Menu
         function renderMenu() {
             const grid = document.getElementById('menuGrid');
             grid.innerHTML = menu.map((item, i) => {
@@ -1342,15 +1635,15 @@
                     ? `<span class="card-badge">🔥 Hot</span>`
                     : '';
                 return `
-                    <div class="menu-card reveal-scale delay-${(i % 8) + 1}" onclick="addToCart(${item.id})">
+                    <div class="menu-card tilt-card reveal-scale delay-${(i % 8) + 1}" onclick="addToCart(${item.id})">
                         <div class="card-top">
-                            <span class="card-icon">${item.icon}</span>
+                            <span class="card-icon"><span class="icon-bg ${item.iconBg}"><i class="${item.icon}"></i></span></span>
                             ${badgeHTML}
                         </div>
                         <h3>${item.name}</h3>
                         <p class="desc">${item.desc}</p>
                         <div class="card-footer">
-                            <span class="price"><span class="currency">Rp</span> ${item.price.toLocaleString('id-ID')}</span>
+                            <span class="price"><span class="currency">Rp</span> <span class="count-up" data-target="${item.price}">${item.price.toLocaleString('id-ID')}</span></span>
                             <div class="spicy-indicator">${spicyHTML}</div>
                         </div>
                         <button class="add-btn">+ Tambah ke Keranjang</button>
@@ -1360,7 +1653,12 @@
 
             // Observe new items
             setTimeout(() => {
-                document.querySelectorAll('.menu-card').forEach(el => revealObserver.observe(el));
+                document.querySelectorAll('.menu-card').forEach(el => {
+                    revealObserver.observe(el);
+                    initTilt(el);
+                    initShimmer(el);
+                    initRipple(el.querySelector('.add-btn'));
+                });
             }, 50);
         }
 
@@ -1404,17 +1702,19 @@
             if (cart.length === 0) {
                 items.innerHTML = `
                     <div class="cart-empty">
-                        <div class="empty-icon">🍲</div>
+                        <div class="empty-icon"><i class="fa-solid fa-basket-shopping"></i></div>
                         <p>Keranjang masih kosong</p>
                         <p class="sub">Yuk pilih menu di atas!</p>
                     </div>
                 `;
                 bottom.style.display = 'none';
             } else {
-                items.innerHTML = cart.map(c => `
+                items.innerHTML = cart.map(c => {
+                    const itemData = menu.find(m => m.id === c.id);
+                    return `
                     <div class="cart-item">
                         <div class="cart-item-info">
-                            <h4>${c.icon} ${c.name}</h4>
+                            <h4><span class="icon-bg ${itemData.iconBg}" style="width:28px;height:28px;border-radius:8px;font-size:0.75rem;display:inline-flex;align-items:center;justify-content:center;position:relative;overflow:hidden;flex-shrink:0"><i class="${itemData.icon}" style="position:relative;z-index:1;color:#fff"></i></span> ${c.name}</h4>
                             <span class="item-price">Rp ${c.price.toLocaleString('id-ID')}</span>
                         </div>
                         <div class="cart-item-ctrls">
@@ -1424,7 +1724,7 @@
                         </div>
                         <div class="cart-item-total">Rp ${(c.price * c.qty).toLocaleString('id-ID')}</div>
                     </div>
-                `).join('');
+                `}).join('');
                 bottom.style.display = 'flex';
                 totalEl.textContent = `Rp ${totalPrice.toLocaleString('id-ID')}`;
             }
@@ -1454,12 +1754,14 @@
             const sumItems = document.getElementById('summaryItems');
             const sumTotal = document.getElementById('summaryTotal');
             const total = cart.reduce((s, c) => s + c.price * c.qty, 0);
-            sumItems.innerHTML = cart.map(c => `
+            sumItems.innerHTML = cart.map(c => {
+                const itemData = menu.find(m => m.id === c.id);
+                return `
                 <div class="summary-item">
-                    <span class="s-name">${c.icon} ${c.name} × ${c.qty}</span>
+                    <span class="s-name"><span class="icon-bg ${itemData.iconBg}" style="width:22px;height:22px;border-radius:6px;font-size:0.6rem;display:inline-flex;align-items:center;justify-content:center;position:relative;overflow:hidden;flex-shrink:0;vertical-align:middle;margin-right:6px"><i class="${itemData.icon}" style="position:relative;z-index:1;color:#fff"></i></span> ${c.name} × ${c.qty}</span>
                     <span class="s-price">Rp ${(c.price * c.qty).toLocaleString('id-ID')}</span>
                 </div>
-            `).join('');
+            `}).join('');
             sumTotal.textContent = `Rp ${total.toLocaleString('id-ID')}`;
         }
 
@@ -1484,20 +1786,24 @@
 
             const total = cart.reduce((s, c) => s + c.price * c.qty, 0);
 
-            let msg = `🍲 *SEBLAK HASAN JELETOT — PESANAN BARU* 🍲\n\n`;
+            let msg = `🍲 *SEBLAK JELETOT HASAN — PESANAN BARU* 🍲
+
+`;
             msg += `👤 *Nama:* ${name}\n`;
             msg += `📱 *WA:* ${phone}\n`;
             msg += `📍 *Alamat:* ${address}\n`;
-            msg += `💳 *Bayar:* ${payment.toUpperCase()}\n\n`;
+            msg += `💳 *Bayar:* ${payment.toUpperCase()}
+
+`;
             msg += `*Pesanan:*\n`;
             cart.forEach(c => {
-                msg += `• ${c.icon} ${c.name} ×${c.qty} = Rp ${(c.price * c.qty).toLocaleString('id-ID')}\n`;
+                msg += `• ${c.name} ×${c.qty} = Rp ${(c.price * c.qty).toLocaleString('id-ID')}\n`;
             });
             msg += `\n💰 *Total: Rp ${total.toLocaleString('id-ID')}*\n`;
             if (notes) msg += `\n📝 *Catatan:* ${notes}\n`;
             msg += `\n🔥 Makasih bro! Pesanan segera diproses!`;
 
-            const url = `https://wa.me/6281234567890?text=${encodeURIComponent(msg)}`;
+            const url = `https://wa.me/082165404822?text=${encodeURIComponent(msg)}`;
             window.open(url, '_blank');
 
             showToast('✅ Pesanan dikirim! Cek WhatsApp bro!');
@@ -1535,10 +1841,148 @@
         }
 
         // ============================================================
+        //  TYPING EFFECT
+        // ============================================================
+        function typeText(el, text, speed = 40) {
+            let i = 0;
+            el.innerHTML = '';
+            const cursor = document.createElement('span');
+            cursor.className = 'typing-cursor';
+            function type() {
+                if (i < text.length) {
+                    el.textContent += text.charAt(i);
+                    i++;
+                    setTimeout(type, speed);
+                } else {
+                    el.appendChild(cursor);
+                }
+            }
+            type();
+        }
+
+        // Type the tagline after splash
+        setTimeout(() => {
+            const tagline = document.querySelector('.tagline');
+            if (tagline) {
+                const text = tagline.textContent.trim();
+                const wrapper = document.createElement('span');
+                wrapper.className = 'typing-wrapper';
+                tagline.innerHTML = '';
+                tagline.appendChild(wrapper);
+                setTimeout(() => typeText(wrapper, text), 2200);
+            }
+        }, 2100);
+
+        // ============================================================
+        //  3D TILT on Cards
+        // ============================================================
+        function initTilt(el) {
+            el.addEventListener('mousemove', (e) => {
+                const rect = el.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                const rotateX = ((y - centerY) / centerY) * -8;
+                const rotateY = ((x - centerX) / centerX) * 8;
+                el.style.transform = `perspective(800px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02,1.02,1.02)`;
+                el.style.transition = 'transform 0.08s ease-out';
+                // Mouse-follow glow
+                el.style.setProperty('--mouse-x', x + 'px');
+                el.style.setProperty('--mouse-y', y + 'px');
+                // Dynamic shadow
+                const shadowX = rotateY * 1.5;
+                const shadowY = rotateX * -1.5;
+                el.style.boxShadow = `${shadowX}px ${shadowY}px 40px rgba(255,51,0,0.12), 0 10px 30px rgba(0,0,0,0.2)`;
+            });
+            el.addEventListener('mouseleave', () => {
+                el.style.transform = 'perspective(800px) rotateX(0) rotateY(0) scale3d(1,1,1)';
+                el.style.transition = 'transform 0.5s cubic-bezier(0.16, 1, 0.3, 1)';
+                el.style.boxShadow = '';
+            });
+        }
+
+        // ============================================================
+        //  SHIMMER on Card Reveal
+        // ============================================================
+        function initShimmer(el) {
+            const obs = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        el.classList.add('shimmer-active');
+                        obs.unobserve(el);
+                    }
+                });
+            }, { threshold: 0.3 });
+            obs.observe(el);
+        }
+
+        // ============================================================
+        //  RIPPLE on Buttons
+        // ============================================================
+        function initRipple(el) {
+            if (!el) return;
+            el.classList.add('ripple-container');
+            el.addEventListener('click', function(e) {
+                const rect = this.getBoundingClientRect();
+                const size = Math.max(rect.width, rect.height);
+                const x = e.clientX - rect.left - size / 2;
+                const y = e.clientY - rect.top - size / 2;
+                const ripple = document.createElement('span');
+                ripple.className = 'ripple';
+                ripple.style.width = ripple.style.height = size + 'px';
+                ripple.style.left = x + 'px';
+                ripple.style.top = y + 'px';
+                this.appendChild(ripple);
+                ripple.addEventListener('animationend', () => ripple.remove());
+            });
+        }
+
+        // Init all static buttons with ripple
+        document.querySelectorAll('button').forEach(btn => initRipple(btn));
+
+        // ============================================================
+        //  COUNT-UP on Scroll
+        // ============================================================
+        function initCountUps() {
+            document.querySelectorAll('.count-up').forEach(el => {
+                const target = parseInt(el.dataset.target);
+                if (isNaN(target)) return;
+                const obs = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            animateCount(el, target);
+                            obs.unobserve(el);
+                        }
+                    });
+                }, { threshold: 0.5 });
+                obs.observe(el);
+            });
+        }
+
+        function animateCount(el, target) {
+            let current = 0;
+            const duration = 1200;
+            const step = Math.max(1, Math.floor(target / 60));
+            const start = performance.now();
+            function tick(now) {
+                const elapsed = now - start;
+                const progress = Math.min(elapsed / duration, 1);
+                const eased = 1 - Math.pow(1 - progress, 3);
+                current = Math.round(eased * target);
+                el.textContent = current.toLocaleString('id-ID');
+                if (progress < 1) requestAnimationFrame(tick);
+                else el.textContent = target.toLocaleString('id-ID');
+            }
+            requestAnimationFrame(tick);
+        }
+
+        // ============================================================
         //  INIT
         // ============================================================
         renderMenu();
         updateCart();
+        initCountUps();
     </script>
 </body>
 </html>
